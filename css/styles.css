@@ -1,0 +1,94 @@
+:root {
+  --bg-white: #FFFFFF;
+  --bg-alabaster: #FBF9F7;
+  --old-rose: #B37C7E;
+  --old-rose-deep: #9A6366;
+  --soft-melon: #F2B694;
+  --soft-melon-light: #F7D1BA;
+  --melon-tint: #FDF2EB;
+  --text-cocoa: #3D2E2F;
+  --text-cocoa-muted: #6E5A5B;
+}
+
+body {
+  background-color: var(--bg-white);
+  color: var(--text-cocoa);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Degradado característico de marca (Melón suave a Rosa viejo) */
+.brand-gradient-bg {
+  background: linear-gradient(135deg, var(--soft-melon) 0%, var(--old-rose) 100%);
+}
+
+.brand-gradient-subtle {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FDF2EB 55%, #F6ECEC 100%);
+}
+
+/* Animaciones suaves de aparición al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Transiciones para tarjetas de servicios */
+.service-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(179, 124, 126, 0.45);
+}
+
+/* Acordeón suave para FAQ */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-inner {
+  overflow: hidden;
+}
+
+.faq-icon {
+  transition: transform 0.3s ease;
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* Glassmorphism luminoso en blanco y melón */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 182, 148, 0.45);
+}
+
+/* Animación flotante sutil para badges */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 5.5s ease-in-out 1.4s infinite;
+}
