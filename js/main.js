@@ -3,32 +3,194 @@
 
   const WHATSAPP_NUMBER = '59894795675';
 
+  // ==================== CUPONERAS DISPONIBLES (ESTRUCTURA LISTA PARA ADMIN) ====================
+  const CUPONERAS_DATA = [
+    {
+      id: 'cuponera-piernas-cansadas',
+      tag: '100% Manual • Sin aparatología',
+      title: 'Drenaje Linfático — Piernas Cansadas',
+      subtitle: 'Ideal si buscás aliviar retención de líquidos sin equipos',
+      sessions: '8 sesiones',
+      price: '$6.000',
+      priceNote: 'Plan completo',
+      featured: true,
+      bookingValue: 'Cuponera Drenaje Linfático — Piernas cansadas (8 sesiones • $6.000)',
+      highlights: [
+        'Técnica 100% manual, suave y sin aparatología.',
+        'Desinflama, mejora la circulación y alivia piernas cansadas.',
+        'Incluye valoración previa y seguimiento personalizado.'
+      ]
+    },
+    {
+      id: 'cuponera-lipoescultura-manual',
+      tag: '100% Manual • Sin aparatología',
+      title: 'Lipoescultura Manual',
+      subtitle: 'Todo el cuerpo • Maniobras modeladoras manuales',
+      sessions: '8 sesiones',
+      price: '$7.000',
+      priceNote: 'Plan completo',
+      featured: true,
+      bookingValue: 'Cuponera Lipoescultura Manual — Todo el cuerpo (8 sesiones • $7.000)',
+      highlights: [
+        'Trabajo integral en todo el cuerpo sin uso de equipos.',
+        'Pensado para quienes prefieren técnicas manuales o no tuvieron buena experiencia con aparatología.',
+        'Modela, activa la circulación y acompaña la firmeza.'
+      ]
+    },
+    {
+      id: 'cuponera-full-body',
+      tag: 'Plan Corporal Integral',
+      title: 'Cuponera Full Body',
+      subtitle: '2 zonas a elección según tu evaluación inicial',
+      sessions: '10 sesiones',
+      price: '$8.500',
+      priceNote: 'Plan completo',
+      featured: false,
+      bookingValue: 'Cuponera Full Body — 2 zonas a elección (10 sesiones • $8.500)',
+      highlights: [
+        'Enfoque personalizado en 2 zonas a elección.',
+        'Plan de 10 sesiones adaptado a tus objetivos y hábitos.',
+        'Seguimiento de medidas y evolución.'
+      ]
+    },
+    {
+      id: 'cuponera-anticelulitis',
+      tag: 'Técnicas Combinadas',
+      title: 'Tratamiento Anticelulitis',
+      subtitle: '1 zona a tratar • Vacumterapia, Maderoterapia y Ondas rusas',
+      sessions: 'Cuponera 1 zona',
+      price: '$6.000',
+      priceNote: 'Plan completo',
+      featured: false,
+      bookingValue: 'Cuponera Tratamiento Anticelulitis — 1 zona ($6.000)',
+      highlights: [
+        'Combina Vacumterapia, Maderoterapia y Ondas rusas.',
+        'Focalizado en 1 zona específica a tratar.',
+        'Mejora textura de la piel, tonifica y activa la circulación.'
+      ]
+    },
+    {
+      id: 'cuponera-kao-lift',
+      tag: 'Facial Manual • Terapeuta Oficial',
+      title: 'Cuponera Especial Kao Lift',
+      subtitle: 'Lifting Facial Japonés • Sesión individual $2.000',
+      sessions: 'Cuponera especial',
+      price: '$1.500',
+      priceNote: 'por sesión',
+      featured: false,
+      bookingValue: 'Cuponera Especial Kao Lift ($1.500 por sesión)',
+      highlights: [
+        'Ahorrá $500 por sesión respecto al valor individual ($2.000).',
+        'Técnica manual facial integrativa sin aparatología invasiva.',
+        'Mirada más fresca, firmeza y contorno mandibular definido.'
+      ]
+    }
+  ];
+
+  // ==================== CARTA DE SERVICIOS (FIJOS Y POR AGENDA) ====================
   const SERVICES_DATA = [
     {
-      id: 'tarde-spa-amigas',
-      title: 'Tarde de Spa entre amigas',
-      category: 'Experiencias',
-      duration: 'Servicio fijo • Grupos',
-      shortDesc: 'Incluye limpieza facial, esmaltado semipermanente, exfoliación corporal, masaje relajante, brindis y coffee break entre amigas.',
-      fullDesc: 'Una experiencia pensada para disfrutar juntas y relajarse en grupo. Incluye limpieza facial, esmaltado semipermanente, exfoliación corporal, masaje relajante, brindis y coffee break entre amigas.',
+      id: 'kao-lift',
+      title: 'Kao Lift • Lifting Facial Japonés',
+      category: 'Faciales',
+      modality: 'Tratamiento fijo • Manual',
+      duration: 'Sesión $2.000 • Cuponera $1.500/ses.',
+      shortDesc: 'Técnica manual facial integrativa realizada por Angélica Tamaronis (Terapeuta Oficial Certificada) con resultados visibles desde la primera sesión.',
+      fullDesc: 'Método manual facial integrativo que armoniza, reafirma y embellece el rostro suavizando tensiones y definiendo el contorno facial y mandibular. Valor individual $2.000 o $1.500 por sesión en cuponera especial.',
       benefits: [
-        'Limpieza facial, exfoliación corporal y masaje relajante.',
-        'Esmaltado semipermanente.',
-        'Brindis y coffee break para compartir entre amigas.'
+        'Mirada más fresca, descansada y piel luminosa.',
+        'Efecto tensor y definición progresiva del óvalo facial.',
+        'Realizado por Angélica Tamaronis (Certificación Oficial Ki-Zen Reg. 8105301).'
       ],
-      image: './assets/img/tarde-spa-amigas.jpg'
+      image: './assets/img/kao-lift-1.jpg'
+    },
+    {
+      id: 'limpieza-facial-profunda',
+      title: 'Limpieza Facial Profunda',
+      category: 'Faciales',
+      modality: 'Tratamiento fijo',
+      duration: '60 min',
+      shortDesc: 'Higiene facial completa adaptada a tu tipo de piel para renovar, descongestionar y devolver luminosidad al rostro.',
+      fullDesc: 'Protocolo personalizado tras diagnóstico de piel para limpiar en profundidad, equilibrar impurezas y preparar el rostro para una mejor hidratación y oxigenación.',
+      benefits: [
+        'Elimina impurezas y células muertas suavemente.',
+        'Mejora la textura, suavidad y luminosidad del rostro.',
+        'Se adapta a las necesidades de cada tipo de piel.'
+      ],
+      image: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      id: 'peelings-quimicos',
+      title: 'Peelings Químicos',
+      category: 'Faciales',
+      modality: 'Tratamiento fijo',
+      duration: '45 - 50 min',
+      shortDesc: 'Renovación celular controlada para unificar el tono, suavizar marcas y mejorar la calidad de la piel.',
+      fullDesc: 'Tratamiento facial específico aplicado según evaluación previa de la piel y época del año para estimular la renovación cutánea de manera segura y responsable.',
+      benefits: [
+        'Ayuda a unificar el tono y mejorar la textura cutánea.',
+        'Atenúa líneas finas, manchas superficiales y marcas.',
+        'Incluye asesoramiento de cuidados domiciliarios.'
+      ],
+      image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      id: 'dermaplaning',
+      title: 'Dermaplaning',
+      category: 'Faciales',
+      modality: 'Tratamiento fijo',
+      duration: '45 - 60 min',
+      shortDesc: 'Exfoliación física suave que retira células muertas y vello fino facial, dejando la piel ultra lisa y luminosa.',
+      fullDesc: 'Técnica facial indolora que aporta un efecto glow inmediato, mejora la absorción de activos hidratantes y deja una textura uniforme en el rostro.',
+      benefits: [
+        'Piel inmediatamente más suave, pareja y luminosa.',
+        'Potencia la absorción de principios activos posteriores.',
+        'Ideal antes de eventos o como renovación facial.'
+      ],
+      image: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      id: 'hidra-gloss',
+      title: 'Hidra Gloss • Hidratación de Labios',
+      category: 'Faciales',
+      modality: 'Tratamiento fijo',
+      duration: '40 - 50 min',
+      shortDesc: 'Hidratación profunda y revitalización de labios con dermapen para devolver suavidad, brillo natural y jugosidad.',
+      fullDesc: 'Tratamiento labial con dermapen y activos hidratantes que repara labios resecos o agrietados, suaviza líneas finas y realza el aspecto saludable natural sin relleno.',
+      benefits: [
+        'Hidratación intensa y regeneración de la mucosa labial.',
+        'Efecto gloss natural con labios más suaves y definidos.',
+        'Procedimiento seguro y personalizado.'
+      ],
+      image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80'
     },
     {
       id: 'drenaje-linfatico',
       title: 'Drenaje Linfático Manual',
       category: 'Corporales',
-      duration: '50 - 60 min',
-      shortDesc: 'Elimina líquidos retenidos, desinflama, mejora la circulación, favorece la eliminación de toxinas y da sensación de piernas livianas.',
-      fullDesc: 'El Drenaje Linfático Manual es ideal para aliviar la retención de líquidos, desinflamar y aportar bienestar general. También forma parte de nuestra promo combinada de 8 sesiones por $6.000.',
+      modality: '100% Manual • Sin aparatología',
+      duration: '50 - 60 min • Cuponera 8x$6.000',
+      shortDesc: 'Maniobras manuales suaves que eliminan líquidos retenidos, desinflaman y alivian la sensación de piernas cansadas.',
+      fullDesc: 'Técnica 100% manual sin aparatología, ideal para aliviar retención de líquidos, desinflamar y aportar bienestar. Disponible en sesión o cuponera de 8 sesiones por $6.000.',
       benefits: [
-        'Elimina líquidos retenidos y desinflama.',
-        'Mejora la circulación y favorece la eliminación de toxinas.',
-        'Deja sensación de bienestar y piernas más livianas.'
+        '100% manual, sin equipos ni aparatología.',
+        'Elimina líquidos retenidos y mejora la circulación.',
+        'Alivia la pesadez y deja sensación de piernas livianas.'
+      ],
+      image: './assets/img/promo-8-sesiones.jpg'
+    },
+    {
+      id: 'lipoescultura-manual',
+      title: 'Lipoescultura Manual',
+      category: 'Corporales',
+      modality: '100% Manual • Sin aparatología',
+      duration: 'Cuponera 8 sesiones • $7.000',
+      shortDesc: 'Modelado corporal integral realizado únicamente con técnicas manuales, ideal si preferís evitar aparatología.',
+      fullDesc: 'Tratamiento corporal completo en todo el cuerpo basado exclusivamente en maniobras manuales especializadas, pensado para quienes buscan resultados sin aparatología.',
+      benefits: [
+        'Sin aparatología: 100% trabajo manual personalizado.',
+        'Modela el contorno corporal y activa la circulación.',
+        'Disponible en cuponera de 8 sesiones para todo el cuerpo ($7.000).'
       ],
       image: './assets/img/promo-8-sesiones.jpg'
     },
@@ -36,9 +198,10 @@
       id: 'maderoterapia',
       title: 'Maderoterapia',
       category: 'Corporales',
+      modality: 'Tratamiento fijo • Manual con maderas',
       duration: '45 - 50 min',
       shortDesc: 'Modela el cuerpo, ayuda a reducir la celulitis, activa la circulación, tonifica y reafirma mediante elementos de madera.',
-      fullDesc: 'Técnica corporal que utiliza piezas anatómicas de madera para modelar la silueta, activar la circulación y acompañar la reducción de celulitis y flacidez dentro de un plan adaptado a tu cuerpo.',
+      fullDesc: 'Técnica corporal que utiliza piezas anatómicas de madera para modelar la silueta, activar la circulación y acompañar la reducción de celulitis y flacidez.',
       benefits: [
         'Modela el cuerpo y ayuda a reducir la celulitis.',
         'Activa la circulación.',
@@ -50,13 +213,14 @@
       id: 'vacuumterapia',
       title: 'Vacuumterapia',
       category: 'Aparatología',
+      modality: 'Tratamiento fijo',
       duration: '40 min',
       shortDesc: 'Modela la silueta, mejora la circulación, ayuda a reducir la celulitis y reafirma la piel.',
-      fullDesc: 'Trabajo de aparatología orientado a movilizar tejidos, mejorar la circulación y acompañar el modelado corporal y la firmeza cutánea según tu evaluación previa.',
+      fullDesc: 'Aparatología orientada a movilizar tejidos, mejorar la circulación y acompañar el modelado corporal y la firmeza cutánea según evaluación previa.',
       benefits: [
         'Modela la silueta y reafirma la piel.',
         'Mejora la circulación.',
-        'Ayuda a reducir la celulitis.'
+        'Forma parte también de la Cuponera Anticelulitis ($6.000).'
       ],
       image: './assets/img/promo-8-sesiones.jpg'
     },
@@ -64,6 +228,7 @@
       id: 'electrodos',
       title: 'Electrodos',
       category: 'Aparatología',
+      modality: 'Tratamiento fijo',
       duration: '30 - 40 min',
       shortDesc: 'Tonifican, reafirman, ayudan a modelar y mejoran la circulación.',
       fullDesc: 'Estimulación muscular y circulatoria integrada en planes corporales para tonificar, reafirmar y acompañar el trabajo de modelado.',
@@ -75,23 +240,25 @@
       image: './assets/img/promo-8-sesiones.jpg'
     },
     {
-      id: 'kao-lift',
-      title: 'Kao Lift • Técnica Manual Facial Integrativa',
-      category: 'Faciales',
-      duration: '45 - 60 min',
-      shortDesc: 'Armoniza, reafirma y embellece el rostro con cambios visibles desde la primera sesión en mirada, firmeza y contorno.',
-      fullDesc: 'Técnica manual facial integrativa enfocada en suavizar tensiones, refrescar la mirada, atenuar surcos y definir el contorno facial y mandibular de forma progresiva.',
+      id: 'tarde-spa-amigas',
+      title: 'Tarde de Spa entre amigas',
+      category: 'Experiencias',
+      modality: 'Tratamiento fijo • Grupos',
+      duration: 'Experiencia grupal',
+      shortDesc: 'Incluye limpieza facial, esmaltado semipermanente, exfoliación corporal, masaje relajante, brindis y coffee break entre amigas.',
+      fullDesc: 'Una experiencia pensada para disfrutar juntas y relajarse en grupo. Incluye limpieza facial, esmaltado semipermanente, exfoliación corporal, masaje relajante, brindis y coffee break entre amigas.',
       benefits: [
-        'Mirada más fresca y descansada.',
-        'Piel más firme, lisa y luminosa.',
-        'Óvalo facial y contorno mandibular más definidos.'
+        'Limpieza facial, exfoliación corporal y masaje relajante.',
+        'Esmaltado semipermanente.',
+        'Brindis y coffee break para compartir entre amigas.'
       ],
-      image: './assets/img/kao-lift-1.jpg'
+      image: './assets/img/tarde-spa-amigas.jpg'
     },
     {
       id: 'masaje-relajante',
       title: 'Masaje Relajante',
       category: 'Masajes',
+      modality: 'Tratamiento fijo',
       duration: '60 min',
       shortDesc: 'Ritual pensado para bajar revoluciones, aliviar tensiones cotidianas y armonizar cuerpo y mente.',
       fullDesc: 'Sesión orientada a liberar el estrés acumulado y promover una sensación de calma profunda en un espacio cálido y cuidado.',
@@ -106,6 +273,7 @@
       id: 'masaje-descontracturante',
       title: 'Masajes Deportivos y/o Descontracturantes',
       category: 'Masajes',
+      modality: 'Tratamiento fijo',
       duration: '50 - 60 min',
       shortDesc: 'Trabajo focalizado sobre sobrecargas y contracturas musculares para recuperar movilidad y alivio.',
       fullDesc: 'Enfocado en zonas de tensión muscular como espalda, cuello y hombros, teniendo en cuenta tu actividad física, postura y hábitos diarios.',
@@ -120,6 +288,7 @@
       id: 'masaje-craneofacial',
       title: 'Masaje Craneofacial',
       category: 'Masajes',
+      modality: 'Tratamiento fijo',
       duration: '40 min',
       shortDesc: 'Maniobras suaves en rostro, cuero cabelludo y zona cervical para liberar tensiones acumuladas.',
       fullDesc: 'Ideal para quienes pasan muchas horas concentradas o con tensión en mandíbula, frente y cuello, aportando ligereza y descanso.',
@@ -134,6 +303,7 @@
       id: 'rituales-faciales',
       title: 'Rituales Faciales',
       category: 'Faciales',
+      modality: 'Tratamiento fijo',
       duration: '60 min',
       shortDesc: 'Cuidado facial personalizado según las necesidades de tu piel para devolver frescura, hidratación y luminosidad.',
       fullDesc: 'Protocolos faciales adaptados al estado de tu piel y tus hábitos, pensados para cuidar y revitalizar el rostro de manera responsable.',
@@ -144,25 +314,74 @@
       ],
       image: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80'
     },
+    // ==================== SERVICIOS POR AGENDA (ESPECIALISTAS INVITADAS) ====================
     {
-      id: 'masaje-moldeador',
-      title: 'Plan Corporal Combinado (8 sesiones • $6.000)',
-      category: 'Corporales',
-      duration: '8 sesiones • $6.000',
-      shortDesc: 'Combina electrodos, vacuum, maderoterapia y masaje con drenaje linfático para modelar, cuidar y activar la circulación.',
-      fullDesc: 'Promoción vigente de 8 sesiones a $6.000 integrando técnicas manuales y aparatología según la evaluación personalizada.',
+      id: 'micropigmentacion-labios',
+      title: 'Micropigmentación de Labios',
+      category: 'Por agenda',
+      modality: 'Por agenda • Especialista invitada',
+      duration: 'Coordinación previa',
+      shortDesc: 'Realce de color, simetría y definición labial con acabado natural. Servicio realizado en el centro por especialista invitada con agenda previa.',
+      fullDesc: 'Servicio brindado en Angel Spa por una profesional especialista que trabaja con nosotros mediante agenda coordinada. Ideal para dar tono saludable, armonizar contornos y lograr efecto buena cara duradero.',
       benefits: [
-        'Modelá tu figura y cuidá tu cuerpo.',
-        'Activá tu circulación y favorecé el drenaje.',
-        'Incluye valoración previa para adaptar el plan a vos.'
+        'Define y armoniza el contorno y color de los labios.',
+        'Acabado natural personalizado según tu tono de piel.',
+        'Se coordina día y horario especial por agenda.'
       ],
-      image: './assets/img/promo-8-sesiones.jpg'
+      image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80'
     },
+    {
+      id: 'microblading',
+      title: 'Microblading de Cejas',
+      category: 'Por agenda',
+      modality: 'Por agenda • Especialista invitada',
+      duration: 'Coordinación previa',
+      shortDesc: 'Diseño pelo a pelo para rellenar, dar forma y armonizar la mirada. Realizado en Angel Spa por especialista invitada con agenda.',
+      fullDesc: 'Técnica semipermanente de diseño de cejas realizada en nuestro espacio por especialista invitada con reserva previa. Respeta la dirección natural del vello y las proporciones de tu rostro.',
+      benefits: [
+        'Efecto pelo a pelo hipernatural y personalizado.',
+        'Enmarca y equilibra la expresión de la mirada.',
+        'Atención con coordinación de fecha por agenda.'
+      ],
+      image: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      id: 'laminado-cejas',
+      title: 'Laminado de Cejas',
+      category: 'Por agenda',
+      modality: 'Por agenda • Especialista invitada',
+      duration: 'Coordinación previa',
+      shortDesc: 'Alisado, nutrición y peinado fijador para lograr cejas más definidas, prolijas y con mayor volumen visual.',
+      fullDesc: 'Servicio realizado por especialista invitada mediante agenda en Angel Spa. Disciplina el vello rebelde, aporta brillo y deja una ceja peinada y armoniosa durante semanas.',
+      benefits: [
+        'Cejas más ordenadas, definidas y con efecto lifting.',
+        'No invasivo y con acabado natural.',
+        'Consultá próximas fechas disponibles por agenda.'
+      ],
+      image: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      id: 'reiki',
+      title: 'Sesión de Reiki',
+      category: 'Por agenda',
+      modality: 'Por agenda • Terapeuta invitada',
+      duration: 'Coordinación previa',
+      shortDesc: 'Terapia energética complementaria para armonizar cuerpo, mente y emociones en un ambiente sereno.',
+      fullDesc: 'Encuentro de armonización energética realizado en Angel Spa por terapeuta invitada mediante agenda previa. Acompaña procesos de descanso, calma mental y equilibrio emocional.',
+      benefits: [
+        'Promueve calma profunda y equilibrio emocional.',
+        'Complementa el cuidado físico del cuerpo.',
+        'Se reserva con fecha coordinada por agenda.'
+      ],
+      image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80'
+    },
+    // ==================== EN PAUSA / RETOMA EN BREVE ====================
     {
       id: 'terapia-hifu',
       title: 'Terapia HIFU',
       category: 'Aparatología',
-      duration: 'Retoma en breve',
+      modality: 'Retoma en breve',
+      duration: 'Agenda próxima',
       shortDesc: 'Servicio presente en la carta de Angel Spa; actualmente en pausa y con retoma prevista en breve.',
       fullDesc: 'Mantenemos Terapia HIFU dentro de la propuesta del centro porque se retomará en breve. Podés dejarnos tu consulta para avisarte cuando abra agenda.',
       benefits: [
@@ -176,7 +395,8 @@
       id: 'depilacion-definitiva',
       title: 'Depilación Definitiva',
       category: 'Aparatología',
-      duration: 'Retoma en breve',
+      modality: 'Retoma en breve',
+      duration: 'Agenda próxima',
       shortDesc: 'Servicio presente en la carta de Angel Spa; actualmente en pausa y con retoma prevista en breve.',
       fullDesc: 'Mantenemos Depilación Definitiva dentro de la propuesta de Angel Spa porque se retomará en breve. Escribinos si querés que te avisemos al retomar turnos.',
       benefits: [
@@ -204,11 +424,11 @@
       quote: 'A la tercera sesión se destacan cambios visibles en la firmeza, la mirada más descansada y el contorno facial armonizado.'
     },
     {
-      name: 'Plan Corporal • 8 sesiones ($6.000)',
-      treatment: 'Drenaje, vacuum, maderas y electrodos',
+      name: 'Cuponeras Corporales Manuales',
+      treatment: 'Drenaje Linfático y Lipoescultura Manual',
       category: 'corporales',
       rating: 5,
-      quote: 'Combina técnicas para modelar la figura, cuidar el cuerpo, activar la circulación y aliviar la retención de líquidos.'
+      quote: 'Opciones 100% manuales sin aparatología para modelar, activar la circulación y aliviar piernas cansadas con seguimiento personalizado.'
     }
   ];
 
@@ -217,9 +437,9 @@
   let reviewStartIndex = 0;
   let selectedModalService = null;
 
+  const cuponerasGrid = document.getElementById('cuponeras-grid');
   const servicesGrid = document.getElementById('services-grid');
   const filterButtons = document.querySelectorAll('.filter-btn');
-  const promoBookBtn = document.querySelector('.promo-book-btn');
   const reviewsContainer = document.getElementById('reviews-container');
   const reviewFilterButtons = document.querySelectorAll('.review-filter-btn');
   const prevReviewBtn = document.getElementById('prev-review-btn');
@@ -232,6 +452,7 @@
   const modalCategory = document.getElementById('modal-category');
   const modalTitle = document.getElementById('modal-title');
   const modalDuration = document.getElementById('modal-duration');
+  const modalBadgeExtra = document.getElementById('modal-badge-extra');
   const modalDescription = document.getElementById('modal-description');
   const modalBenefits = document.getElementById('modal-benefits');
   const modalBookBtn = document.getElementById('modal-book-btn');
@@ -258,6 +479,80 @@
   const directWaLaunch = document.getElementById('direct-wa-launch');
   const resetBookingBtn = document.getElementById('reset-booking-btn');
 
+  // ==================== RENDER DE CUPONERAS MINIMALISTAS ====================
+  function renderCuponeras() {
+    if (!cuponerasGrid) return;
+    cuponerasGrid.innerHTML = '';
+
+    CUPONERAS_DATA.forEach((cup) => {
+      const card = document.createElement('article');
+      const borderClass = cup.featured
+        ? 'border-oldrose/55 ring-1 ring-oldrose/15'
+        : 'border-melon/65';
+
+      card.className = `cuponera-card bg-pure rounded-[1.75rem] border ${borderClass} p-6 sm:p-7 shadow-soft flex flex-col justify-between`;
+
+      const highlightsHtml = cup.highlights
+        .map(
+          (item) => `
+          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-cocoa-muted leading-relaxed">
+            <span class="w-4 h-4 rounded-full bg-melon-tint text-oldrose flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold">✓</span>
+            <span>${item}</span>
+          </li>`
+        )
+        .join('');
+
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-melon-tint text-oldrose-deep text-[11px] font-semibold tracking-wide">
+              ${cup.tag}
+            </span>
+            <span class="text-xs font-semibold text-cocoa-muted bg-alabaster px-3 py-1 rounded-full border border-melon/45">
+              ${cup.sessions}
+            </span>
+          </div>
+
+          <h3 class="font-serif text-2xl sm:text-[1.7rem] font-semibold text-cocoa leading-snug">
+            ${cup.title}
+          </h3>
+          <p class="text-xs sm:text-sm text-cocoa-muted mt-1.5 leading-relaxed">
+            ${cup.subtitle}
+          </p>
+
+          <div class="my-5 py-4 px-4 rounded-2xl bg-alabaster border border-melon/45 flex items-baseline justify-between">
+            <div>
+              <span class="font-serif text-3xl sm:text-4xl font-bold text-oldrose tracking-tight">${cup.price}</span>
+              <span class="text-xs text-cocoa-muted ml-1.5">${cup.priceNote}</span>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-oldrose-deep">Cuponera</span>
+          </div>
+
+          <ul class="space-y-2 mb-6">
+            ${highlightsHtml}
+          </ul>
+        </div>
+
+        <button type="button" data-cuponera-book="${cup.bookingValue}" class="cuponera-book-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-oldrose text-pure text-sm font-semibold hover:bg-oldrose-deep transition-all shadow-xs">
+          <span>Reservar cuponera</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      `;
+
+      cuponerasGrid.appendChild(card);
+    });
+
+    cuponerasGrid.querySelectorAll('.cuponera-book-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.getAttribute('data-cuponera-book');
+        prefillAndScrollToBooking(value);
+      });
+    });
+  }
+
+  // ==================== RENDER DE CARTA DE SERVICIOS ====================
   function renderServices(filterCategory) {
     if (!servicesGrid) return;
 
@@ -271,6 +566,11 @@
       const card = document.createElement('article');
       card.className = 'service-card bg-pure rounded-[1.75rem] border border-melon/50 overflow-hidden shadow-soft flex flex-col justify-between';
 
+      const isPorAgenda = service.category === 'Por agenda';
+      const badgeClass = isPorAgenda
+        ? 'bg-oldrose text-pure'
+        : 'bg-pure/95 text-oldrose-deep border border-melon/50';
+
       card.innerHTML = `
         <div>
           <div class="relative h-52 overflow-hidden bg-melon-tint">
@@ -281,11 +581,11 @@
               class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
               onerror="this.onerror=null;this.src='https://placehold.co/600x400/FDF2EB/B37C7E?text=${encodeURIComponent(service.title)}';"
             />
-            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-pure/95 backdrop-blur-sm text-oldrose-deep text-[11px] font-semibold tracking-wide border border-melon/50">
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full backdrop-blur-sm text-[11px] font-semibold tracking-wide ${badgeClass}">
               ${service.category}
             </span>
             <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-cocoa/75 text-pure text-[11px] font-medium">
-              ${service.duration}
+              ${service.modality}
             </span>
           </div>
           <div class="p-6 pb-4">
@@ -301,7 +601,7 @@
             </svg>
           </button>
           <button type="button" data-quick-book="${service.title}" class="quick-book-btn px-4 py-2 rounded-full bg-melon-tint text-oldrose-deep hover:bg-oldrose hover:text-pure text-xs font-semibold transition-colors">
-            Consultar
+            ${isPorAgenda ? 'Consultar agenda' : 'Consultar'}
           </button>
         </div>
       `;
@@ -337,6 +637,7 @@
     modalCategory.textContent = service.category;
     modalTitle.textContent = service.title;
     modalDuration.textContent = service.duration;
+    modalBadgeExtra.textContent = service.modality;
     modalDescription.textContent = service.fullDesc;
 
     modalBenefits.innerHTML = '';
@@ -400,12 +701,6 @@
         if (clientNameInput) clientNameInput.focus();
       }, 600);
     }
-  }
-
-  if (promoBookBtn) {
-    promoBookBtn.addEventListener('click', () => {
-      prefillAndScrollToBooking('Promo 8 Sesiones ($6.000)');
-    });
   }
 
   filterButtons.forEach((btn) => {
@@ -575,7 +870,7 @@
         `Hola *Angel Spa* 🌸, me gustaría consultar/agendar:`,
         `• *Nombre:* ${name}`,
         `• *Contacto:* ${contact}`,
-        `• *Tratamiento:* ${service}`
+        `• *Opción elegida:* ${service}`
       ];
 
       if (datetime) {
@@ -623,6 +918,7 @@
     revealElements.forEach((el) => el.classList.add('is-visible'));
   }
 
+  renderCuponeras();
   renderServices('todos');
   renderReviews();
 })();

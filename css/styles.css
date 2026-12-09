@@ -8,6 +8,8 @@
   --melon-tint: #FDF2EB;
   --text-cocoa: #3D2E2F;
   --text-cocoa-muted: #6E5A5B;
+  --whatsapp-green: #25D366;
+  --whatsapp-green-deep: #1EBE5D;
 }
 
 body {
@@ -38,37 +40,16 @@ body {
   transform: translateY(0);
 }
 
-/* Transiciones para tarjetas de servicios */
-.service-card {
+/* Transiciones para tarjetas de servicios y cuponeras */
+.service-card,
+.cuponera-card {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
 }
 
-.service-card:hover {
+.service-card:hover,
+.cuponera-card:hover {
   transform: translateY(-6px);
   border-color: rgba(179, 124, 126, 0.45);
-}
-
-/* Acordeón suave para FAQ */
-.faq-answer {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.faq-item.is-open .faq-answer {
-  grid-template-rows: 1fr;
-}
-
-.faq-inner {
-  overflow: hidden;
-}
-
-.faq-icon {
-  transition: transform 0.3s ease;
-}
-
-.faq-item.is-open .faq-icon {
-  transform: rotate(45deg);
 }
 
 /* Glassmorphism luminoso en blanco y melón */
