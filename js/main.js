@@ -256,30 +256,30 @@
     },
     {
       id: 'masaje-relajante',
-      title: 'Masaje Relajante',
+      title: 'Masaje Relajante con Luz Infrarroja',
       category: 'Masajes',
-      modality: 'Tratamiento fijo',
+      modality: 'Tratamiento fijo • Con luz infrarroja',
       duration: '60 min',
-      shortDesc: 'Ritual pensado para bajar revoluciones, aliviar tensiones cotidianas y armonizar cuerpo y mente.',
-      fullDesc: 'Sesión orientada a liberar el estrés acumulado y promover una sensación de calma profunda en un espacio cálido y cuidado.',
+      shortDesc: 'Ritual pensado para bajar revoluciones, aliviar tensiones cotidianas y armonizar cuerpo y mente con calor infrarrojo.',
+      fullDesc: 'Sesión orientada a liberar el estrés acumulado combinando maniobras relajantes con luz infrarroja para promover una sensación de calma profunda en un espacio cálido y cuidado.',
       benefits: [
-        'Reduce tensiones y fatiga mental.',
-        'Favorece el descanso y el bienestar general.',
+        'Reduce tensiones y fatiga mental con luz infrarroja.',
+        'Favorece el descanso, la circulación y el bienestar general.',
         'Se adapta a tu estado del día tras la valoración inicial.'
       ],
       image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80'
     },
     {
       id: 'masaje-descontracturante',
-      title: 'Masajes Deportivos y/o Descontracturantes',
+      title: 'Masajes Descontracturantes con Luz Infrarroja',
       category: 'Masajes',
-      modality: 'Tratamiento fijo',
+      modality: 'Tratamiento fijo • Con luz infrarroja',
       duration: '50 - 60 min',
-      shortDesc: 'Trabajo focalizado sobre sobrecargas y contracturas musculares para recuperar movilidad y alivio.',
-      fullDesc: 'Enfocado en zonas de tensión muscular como espalda, cuello y hombros, teniendo en cuenta tu actividad física, postura y hábitos diarios.',
+      shortDesc: 'Trabajo focalizado sobre sobrecargas y contracturas musculares acompañado de luz infrarroja para mayor alivio.',
+      fullDesc: 'Enfocado en zonas de tensión muscular como espalda, cuello y hombros, integrando luz infrarroja y considerando tu actividad física, postura y hábitos diarios.',
       benefits: [
-        'Alivia sobrecargas y contracturas musculares.',
-        'Acompaña la recuperación post-entrenamiento.',
+        'Alivia sobrecargas y contracturas musculares con luz infrarroja.',
+        'Acompaña la recuperación y distensión muscular.',
         'Mejora la sensación de movilidad y confort.'
       ],
       image: 'https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=800&q=80'
@@ -393,14 +393,14 @@
     },
     {
       id: 'depilacion-definitiva',
-      title: 'Depilación Definitiva',
+      title: 'Depilación Definitiva Ice Titanium',
       category: 'Aparatología',
       modality: 'Retoma en breve',
       duration: 'Agenda próxima',
-      shortDesc: 'Servicio presente en la carta de Angel Spa; actualmente en pausa y con retoma prevista en breve.',
-      fullDesc: 'Mantenemos Depilación Definitiva dentro de la propuesta de Angel Spa porque se retomará en breve. Escribinos si querés que te avisemos al retomar turnos.',
+      shortDesc: 'Tecnología Ice Titanium presente en la carta de Angel Spa; actualmente en pausa y con retoma prevista en breve.',
+      fullDesc: 'Mantenemos Depilación Definitiva con equipo Ice Titanium dentro de la propuesta de Angel Spa porque se retomará en breve. Escribinos si querés que te avisemos al retomar turnos.',
       benefits: [
-        'Parte de la carta de tratamientos del centro.',
+        'Tecnología Ice Titanium incluida en la carta del centro.',
         'Retoma prevista en breve con consulta previa.',
         'Reservá contacto para cuando se habilite la agenda.'
       ],
