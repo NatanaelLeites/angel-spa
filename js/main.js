@@ -2,11 +2,12 @@
   'use strict';
 
   const WHATSAPP_NUMBER = '59894795675';
+  const GOOGLE_CALENDAR_URL = ''; // Pegar aquí el enlace de agenda de Angélica cuando lo tenga
 
-  // ==================== CUPONERAS DISPONIBLES (ESTRUCTURA LISTA PARA ADMIN) ====================
   const CUPONERAS_DATA = [
     {
       id: 'cuponera-piernas-cansadas',
+      active: true,
       tag: '100% Manual • Sin aparatología',
       title: 'Drenaje Linfático — Piernas Cansadas',
       subtitle: 'Ideal si buscás aliviar retención de líquidos sin equipos',
@@ -23,6 +24,7 @@
     },
     {
       id: 'cuponera-lipoescultura-manual',
+      active: true,
       tag: '100% Manual • Sin aparatología',
       title: 'Lipoescultura Manual',
       subtitle: 'Todo el cuerpo • Maniobras modeladoras manuales',
@@ -39,6 +41,7 @@
     },
     {
       id: 'cuponera-full-body',
+      active: true,
       tag: 'Plan Corporal Integral',
       title: 'Cuponera Full Body',
       subtitle: '2 zonas a elección según tu evaluación inicial',
@@ -55,6 +58,7 @@
     },
     {
       id: 'cuponera-anticelulitis',
+      active: true,
       tag: 'Técnicas Combinadas',
       title: 'Tratamiento Anticelulitis',
       subtitle: '1 zona a tratar • Vacumterapia, Maderoterapia y Ondas rusas',
@@ -71,6 +75,7 @@
     },
     {
       id: 'cuponera-kao-lift',
+      active: true,
       tag: 'Facial Manual • Terapeuta Oficial',
       title: 'Cuponera Especial Kao Lift',
       subtitle: 'Lifting Facial Japonés • Sesión individual $2.000',
@@ -87,16 +92,16 @@
     }
   ];
 
-  // ==================== CARTA DE SERVICIOS (FIJOS Y POR AGENDA) ====================
   const SERVICES_DATA = [
     {
       id: 'kao-lift',
+      active: true,
       title: 'Kao Lift • Lifting Facial Japonés',
       category: 'Faciales',
       modality: 'Tratamiento fijo • Manual',
       duration: 'Sesión $2.000 • Cuponera $1.500/ses.',
       shortDesc: 'Técnica manual facial integrativa realizada por Angélica Tamaronis (Terapeuta Oficial Certificada) con resultados visibles desde la primera sesión.',
-      fullDesc: 'Método manual facial integrativo que armoniza, reafirma y embellece el rostro suavizando tensiones y definiendo el contorno facial y mandibular. Valor individual $2.000 o $1.500 por sesión en cuponera especial.',
+      fullDesc: 'Método manual facial integrativo que armoniza, reafirma y embellece el rostro suavizando tensiones y definiendo el contorno facial y mandibular.',
       benefits: [
         'Mirada más fresca, descansada y piel luminosa.',
         'Efecto tensor y definición progresiva del óvalo facial.',
@@ -106,12 +111,13 @@
     },
     {
       id: 'limpieza-facial-profunda',
+      active: true,
       title: 'Limpieza Facial Profunda',
       category: 'Faciales',
       modality: 'Tratamiento fijo',
       duration: '60 min',
       shortDesc: 'Higiene facial completa adaptada a tu tipo de piel para renovar, descongestionar y devolver luminosidad al rostro.',
-      fullDesc: 'Protocolo personalizado tras diagnóstico de piel para limpiar en profundidad, equilibrar impurezas y preparar el rostro para una mejor hidratación y oxigenación.',
+      fullDesc: 'Protocolo personalizado tras diagnóstico de piel para limpiar en profundidad, equilibrar impurezas y preparar el rostro.',
       benefits: [
         'Elimina impurezas y células muertas suavemente.',
         'Mejora la textura, suavidad y luminosidad del rostro.',
@@ -121,12 +127,13 @@
     },
     {
       id: 'peelings-quimicos',
+      active: true,
       title: 'Peelings Químicos',
       category: 'Faciales',
       modality: 'Tratamiento fijo',
       duration: '45 - 50 min',
       shortDesc: 'Renovación celular controlada para unificar el tono, suavizar marcas y mejorar la calidad de la piel.',
-      fullDesc: 'Tratamiento facial específico aplicado según evaluación previa de la piel y época del año para estimular la renovación cutánea de manera segura y responsable.',
+      fullDesc: 'Tratamiento facial específico aplicado según evaluación previa de la piel para estimular la renovación cutánea.',
       benefits: [
         'Ayuda a unificar el tono y mejorar la textura cutánea.',
         'Atenúa líneas finas, manchas superficiales y marcas.',
@@ -136,12 +143,13 @@
     },
     {
       id: 'dermaplaning',
+      active: true,
       title: 'Dermaplaning',
       category: 'Faciales',
       modality: 'Tratamiento fijo',
       duration: '45 - 60 min',
       shortDesc: 'Exfoliación física suave que retira células muertas y vello fino facial, dejando la piel ultra lisa y luminosa.',
-      fullDesc: 'Técnica facial indolora que aporta un efecto glow inmediato, mejora la absorción de activos hidratantes y deja una textura uniforme en el rostro.',
+      fullDesc: 'Técnica facial indolora que aporta un efecto glow inmediato y mejora la absorción de activos hidratantes.',
       benefits: [
         'Piel inmediatamente más suave, pareja y luminosa.',
         'Potencia la absorción de principios activos posteriores.',
@@ -151,12 +159,13 @@
     },
     {
       id: 'hidra-gloss',
+      active: true,
       title: 'Hidra Gloss • Hidratación de Labios',
       category: 'Faciales',
       modality: 'Tratamiento fijo',
       duration: '40 - 50 min',
       shortDesc: 'Hidratación profunda y revitalización de labios con dermapen para devolver suavidad, brillo natural y jugosidad.',
-      fullDesc: 'Tratamiento labial con dermapen y activos hidratantes que repara labios resecos o agrietados, suaviza líneas finas y realza el aspecto saludable natural sin relleno.',
+      fullDesc: 'Tratamiento labial con dermapen y activos hidratantes que repara labios resecos o agrietados.',
       benefits: [
         'Hidratación intensa y regeneración de la mucosa labial.',
         'Efecto gloss natural con labios más suaves y definidos.',
@@ -165,13 +174,30 @@
       image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80'
     },
     {
+      id: 'rituales-faciales',
+      active: true,
+      title: 'Rituales Faciales',
+      category: 'Faciales',
+      modality: 'Tratamiento fijo',
+      duration: '60 min',
+      shortDesc: 'Cuidado facial personalizado según las necesidades de tu piel para devolver frescura, hidratación y luminosidad.',
+      fullDesc: 'Protocolos faciales adaptados al estado de tu piel y tus hábitos.',
+      benefits: [
+        'Atención adaptada a cada tipo y necesidad de piel.',
+        'Aporta frescura, suavidad y luminosidad.',
+        'Puede combinarse con técnicas manuales como Kao Lift.'
+      ],
+      image: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80'
+    },
+    {
       id: 'drenaje-linfatico',
+      active: true,
       title: 'Drenaje Linfático Manual',
       category: 'Corporales',
       modality: '100% Manual • Sin aparatología',
       duration: '50 - 60 min • Cuponera 8x$6.000',
       shortDesc: 'Maniobras manuales suaves que eliminan líquidos retenidos, desinflaman y alivian la sensación de piernas cansadas.',
-      fullDesc: 'Técnica 100% manual sin aparatología, ideal para aliviar retención de líquidos, desinflamar y aportar bienestar. Disponible en sesión o cuponera de 8 sesiones por $6.000.',
+      fullDesc: 'Técnica 100% manual sin aparatología, ideal para aliviar retención de líquidos y desinflamar.',
       benefits: [
         '100% manual, sin equipos ni aparatología.',
         'Elimina líquidos retenidos y mejora la circulación.',
@@ -181,27 +207,29 @@
     },
     {
       id: 'lipoescultura-manual',
+      active: true,
       title: 'Lipoescultura Manual',
       category: 'Corporales',
       modality: '100% Manual • Sin aparatología',
       duration: 'Cuponera 8 sesiones • $7.000',
-      shortDesc: 'Modelado corporal integral realizado únicamente con técnicas manuales, ideal si preferís evitar aparatología.',
-      fullDesc: 'Tratamiento corporal completo en todo el cuerpo basado exclusivamente en maniobras manuales especializadas, pensado para quienes buscan resultados sin aparatología.',
+      shortDesc: 'Modelado corporal integral realizado únicamente con técnicas manuales.',
+      fullDesc: 'Tratamiento corporal completo en todo el cuerpo basado exclusivamente en maniobras manuales.',
       benefits: [
         'Sin aparatología: 100% trabajo manual personalizado.',
         'Modela el contorno corporal y activa la circulación.',
-        'Disponible en cuponera de 8 sesiones para todo el cuerpo ($7.000).'
+        'Disponible en cuponera de 8 sesiones ($7.000).'
       ],
       image: './assets/img/promo-8-sesiones.jpg'
     },
     {
       id: 'maderoterapia',
+      active: true,
       title: 'Maderoterapia',
       category: 'Corporales',
       modality: 'Tratamiento fijo • Manual con maderas',
       duration: '45 - 50 min',
-      shortDesc: 'Modela el cuerpo, ayuda a reducir la celulitis, activa la circulación, tonifica y reafirma mediante elementos de madera.',
-      fullDesc: 'Técnica corporal que utiliza piezas anatómicas de madera para modelar la silueta, activar la circulación y acompañar la reducción de celulitis y flacidez.',
+      shortDesc: 'Modela el cuerpo, ayuda a reducir la celulitis, activa la circulación, tonifica y reafirma.',
+      fullDesc: 'Técnica corporal con piezas anatómicas de madera para modelar y reafirmar.',
       benefits: [
         'Modela el cuerpo y ayuda a reducir la celulitis.',
         'Activa la circulación.',
@@ -211,12 +239,13 @@
     },
     {
       id: 'vacuumterapia',
+      active: true,
       title: 'Vacuumterapia',
       category: 'Aparatología',
       modality: 'Tratamiento fijo',
       duration: '40 min',
       shortDesc: 'Modela la silueta, mejora la circulación, ayuda a reducir la celulitis y reafirma la piel.',
-      fullDesc: 'Aparatología orientada a movilizar tejidos, mejorar la circulación y acompañar el modelado corporal y la firmeza cutánea según evaluación previa.',
+      fullDesc: 'Aparatología orientada a movilizar tejidos y acompañar el modelado corporal.',
       benefits: [
         'Modela la silueta y reafirma la piel.',
         'Mejora la circulación.',
@@ -226,12 +255,13 @@
     },
     {
       id: 'electrodos',
+      active: true,
       title: 'Electrodos',
       category: 'Aparatología',
       modality: 'Tratamiento fijo',
       duration: '30 - 40 min',
       shortDesc: 'Tonifican, reafirman, ayudan a modelar y mejoran la circulación.',
-      fullDesc: 'Estimulación muscular y circulatoria integrada en planes corporales para tonificar, reafirmar y acompañar el trabajo de modelado.',
+      fullDesc: 'Estimulación muscular y circulatoria integrada en planes corporales.',
       benefits: [
         'Tonifican y reafirman.',
         'Ayudan a modelar.',
@@ -241,12 +271,13 @@
     },
     {
       id: 'tarde-spa-amigas',
+      active: true,
       title: 'Tarde de Spa entre amigas',
       category: 'Experiencias',
       modality: 'Tratamiento fijo • Grupos',
       duration: 'Experiencia grupal',
-      shortDesc: 'Incluye limpieza facial, esmaltado semipermanente, exfoliación corporal, masaje relajante, brindis y coffee break entre amigas.',
-      fullDesc: 'Una experiencia pensada para disfrutar juntas y relajarse en grupo. Incluye limpieza facial, esmaltado semipermanente, exfoliación corporal, masaje relajante, brindis y coffee break entre amigas.',
+      shortDesc: 'Incluye limpieza facial, esmaltado semipermanente, exfoliación corporal, masaje relajante, brindis y coffee break.',
+      fullDesc: 'Experiencia grupal pensada para disfrutar juntas y relajarse.',
       benefits: [
         'Limpieza facial, exfoliación corporal y masaje relajante.',
         'Esmaltado semipermanente.',
@@ -256,12 +287,13 @@
     },
     {
       id: 'masaje-relajante',
+      active: true,
       title: 'Masaje Relajante con Luz Infrarroja',
       category: 'Masajes',
       modality: 'Tratamiento fijo • Con luz infrarroja',
       duration: '60 min',
-      shortDesc: 'Ritual pensado para bajar revoluciones, aliviar tensiones cotidianas y armonizar cuerpo y mente con calor infrarrojo.',
-      fullDesc: 'Sesión orientada a liberar el estrés acumulado combinando maniobras relajantes con luz infrarroja para promover una sensación de calma profunda en un espacio cálido y cuidado.',
+      shortDesc: 'Ritual pensado para bajar revoluciones, aliviar tensiones cotidianas y armonizar cuerpo y mente.',
+      fullDesc: 'Sesión orientada a liberar el estrés acumulado con luz infrarroja.',
       benefits: [
         'Reduce tensiones y fatiga mental con luz infrarroja.',
         'Favorece el descanso, la circulación y el bienestar general.',
@@ -271,14 +303,15 @@
     },
     {
       id: 'masaje-descontracturante',
+      active: true,
       title: 'Masajes Descontracturantes con Luz Infrarroja',
       category: 'Masajes',
       modality: 'Tratamiento fijo • Con luz infrarroja',
       duration: '50 - 60 min',
-      shortDesc: 'Trabajo focalizado sobre sobrecargas y contracturas musculares acompañado de luz infrarroja para mayor alivio.',
-      fullDesc: 'Enfocado en zonas de tensión muscular como espalda, cuello y hombros, integrando luz infrarroja y considerando tu actividad física, postura y hábitos diarios.',
+      shortDesc: 'Trabajo focalizado sobre sobrecargas y contracturas musculares acompañado de luz infrarroja.',
+      fullDesc: 'Enfocado en espalda, cuello y hombros con apoyo de luz infrarroja.',
       benefits: [
-        'Alivia sobrecargas y contracturas musculares con luz infrarroja.',
+        'Alivia sobrecargas y contracturas musculares.',
         'Acompaña la recuperación y distensión muscular.',
         'Mejora la sensación de movilidad y confort.'
       ],
@@ -286,12 +319,13 @@
     },
     {
       id: 'masaje-craneofacial',
+      active: true,
       title: 'Masaje Craneofacial',
       category: 'Masajes',
       modality: 'Tratamiento fijo',
       duration: '40 min',
       shortDesc: 'Maniobras suaves en rostro, cuero cabelludo y zona cervical para liberar tensiones acumuladas.',
-      fullDesc: 'Ideal para quienes pasan muchas horas concentradas o con tensión en mandíbula, frente y cuello, aportando ligereza y descanso.',
+      fullDesc: 'Ideal para liberar tensión en mandíbula, frente y cuello.',
       benefits: [
         'Alivia tensión facial, craneal y mandibular.',
         'Aporta sensación de calma y claridad.',
@@ -300,46 +334,32 @@
       image: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80'
     },
     {
-      id: 'rituales-faciales',
-      title: 'Rituales Faciales',
-      category: 'Faciales',
-      modality: 'Tratamiento fijo',
-      duration: '60 min',
-      shortDesc: 'Cuidado facial personalizado según las necesidades de tu piel para devolver frescura, hidratación y luminosidad.',
-      fullDesc: 'Protocolos faciales adaptados al estado de tu piel y tus hábitos, pensados para cuidar y revitalizar el rostro de manera responsable.',
-      benefits: [
-        'Atención adaptada a cada tipo y necesidad de piel.',
-        'Aporta frescura, suavidad y luminosidad.',
-        'Puede combinarse con técnicas manuales como Kao Lift.'
-      ],
-      image: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80'
-    },
-    // ==================== SERVICIOS POR AGENDA (ESPECIALISTAS INVITADAS) ====================
-    {
       id: 'micropigmentacion-labios',
+      active: true,
       title: 'Micropigmentación de Labios',
       category: 'Por agenda',
       modality: 'Por agenda • Especialista invitada',
       duration: 'Coordinación previa',
-      shortDesc: 'Realce de color, simetría y definición labial con acabado natural. Servicio realizado en el centro por especialista invitada con agenda previa.',
-      fullDesc: 'Servicio brindado en Angel Spa por una profesional especialista que trabaja con nosotros mediante agenda coordinada. Ideal para dar tono saludable, armonizar contornos y lograr efecto buena cara duradero.',
+      shortDesc: 'Realce de color, simetría y definición labial con acabado natural por agenda.',
+      fullDesc: 'Servicio realizado en Angel Spa por especialista invitada mediante coordinación previa.',
       benefits: [
         'Define y armoniza el contorno y color de los labios.',
-        'Acabado natural personalizado según tu tono de piel.',
+        'Acabado natural personalizado.',
         'Se coordina día y horario especial por agenda.'
       ],
       image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80'
     },
     {
       id: 'microblading',
+      active: true,
       title: 'Microblading de Cejas',
       category: 'Por agenda',
       modality: 'Por agenda • Especialista invitada',
       duration: 'Coordinación previa',
-      shortDesc: 'Diseño pelo a pelo para rellenar, dar forma y armonizar la mirada. Realizado en Angel Spa por especialista invitada con agenda.',
-      fullDesc: 'Técnica semipermanente de diseño de cejas realizada en nuestro espacio por especialista invitada con reserva previa. Respeta la dirección natural del vello y las proporciones de tu rostro.',
+      shortDesc: 'Diseño pelo a pelo para rellenar, dar forma y armonizar la mirada por agenda.',
+      fullDesc: 'Técnica semipermanente realizada por especialista invitada con reserva previa.',
       benefits: [
-        'Efecto pelo a pelo hipernatural y personalizado.',
+        'Efecto pelo a pelo hipernatural.',
         'Enmarca y equilibra la expresión de la mirada.',
         'Atención con coordinación de fecha por agenda.'
       ],
@@ -347,12 +367,13 @@
     },
     {
       id: 'laminado-cejas',
+      active: true,
       title: 'Laminado de Cejas',
       category: 'Por agenda',
       modality: 'Por agenda • Especialista invitada',
       duration: 'Coordinación previa',
-      shortDesc: 'Alisado, nutrición y peinado fijador para lograr cejas más definidas, prolijas y con mayor volumen visual.',
-      fullDesc: 'Servicio realizado por especialista invitada mediante agenda en Angel Spa. Disciplina el vello rebelde, aporta brillo y deja una ceja peinada y armoniosa durante semanas.',
+      shortDesc: 'Alisado, nutrición y peinado fijador para cejas más definidas por agenda.',
+      fullDesc: 'Servicio realizado por especialista invitada mediante agenda en Angel Spa.',
       benefits: [
         'Cejas más ordenadas, definidas y con efecto lifting.',
         'No invasivo y con acabado natural.',
@@ -362,51 +383,23 @@
     },
     {
       id: 'reiki',
+      active: true,
       title: 'Sesión de Reiki',
       category: 'Por agenda',
       modality: 'Por agenda • Terapeuta invitada',
       duration: 'Coordinación previa',
-      shortDesc: 'Terapia energética complementaria para armonizar cuerpo, mente y emociones en un ambiente sereno.',
-      fullDesc: 'Encuentro de armonización energética realizado en Angel Spa por terapeuta invitada mediante agenda previa. Acompaña procesos de descanso, calma mental y equilibrio emocional.',
+      shortDesc: 'Terapia energética complementaria para armonizar cuerpo, mente y emociones por agenda.',
+      fullDesc: 'Encuentro de armonización energética realizado por terapeuta invitada mediante agenda.',
       benefits: [
         'Promueve calma profunda y equilibrio emocional.',
         'Complementa el cuidado físico del cuerpo.',
         'Se reserva con fecha coordinada por agenda.'
       ],
       image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80'
-    },
-    // ==================== EN PAUSA / RETOMA EN BREVE ====================
-    {
-      id: 'terapia-hifu',
-      title: 'Terapia HIFU',
-      category: 'Aparatología',
-      modality: 'Retoma en breve',
-      duration: 'Agenda próxima',
-      shortDesc: 'Servicio presente en la carta de Angel Spa; actualmente en pausa y con retoma prevista en breve.',
-      fullDesc: 'Mantenemos Terapia HIFU dentro de la propuesta del centro porque se retomará en breve. Podés dejarnos tu consulta para avisarte cuando abra agenda.',
-      benefits: [
-        'Incluido en la oferta del centro con retoma próxima.',
-        'Evaluación previa antes de iniciar cualquier protocolo.',
-        'Consultá por WhatsApp para enterarte del regreso.'
-      ],
-      image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80'
-    },
-    {
-      id: 'depilacion-definitiva',
-      title: 'Depilación Definitiva Ice Titanium',
-      category: 'Aparatología',
-      modality: 'Retoma en breve',
-      duration: 'Agenda próxima',
-      shortDesc: 'Tecnología Ice Titanium presente en la carta de Angel Spa; actualmente en pausa y con retoma prevista en breve.',
-      fullDesc: 'Mantenemos Depilación Definitiva con equipo Ice Titanium dentro de la propuesta de Angel Spa porque se retomará en breve. Escribinos si querés que te avisemos al retomar turnos.',
-      benefits: [
-        'Tecnología Ice Titanium incluida en la carta del centro.',
-        'Retoma prevista en breve con consulta previa.',
-        'Reservá contacto para cuando se habilite la agenda.'
-      ],
-      image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80'
     }
   ];
+
+  const CATEGORY_ORDER = ['Faciales', 'Corporales', 'Masajes', 'Aparatología', 'Por agenda', 'Experiencias'];
 
   const REVIEWS_DATA = [
     {
@@ -433,6 +426,7 @@
   ];
 
   let activeServiceFilter = 'todos';
+  let activeViewMode = 'list'; // 'list' | 'grid'
   let activeReviewFilter = 'todos';
   let reviewStartIndex = 0;
   let selectedModalService = null;
@@ -440,6 +434,8 @@
   const cuponerasGrid = document.getElementById('cuponeras-grid');
   const servicesGrid = document.getElementById('services-grid');
   const filterButtons = document.querySelectorAll('.filter-btn');
+  const viewListBtn = document.getElementById('view-list-btn');
+  const viewGridBtn = document.getElementById('view-grid-btn');
   const reviewsContainer = document.getElementById('reviews-container');
   const reviewFilterButtons = document.querySelectorAll('.review-filter-btn');
   const prevReviewBtn = document.getElementById('prev-review-btn');
@@ -477,14 +473,41 @@
   const bookingConfirmation = document.getElementById('booking-confirmation');
   const confirmationSummary = document.getElementById('confirmation-summary');
   const directWaLaunch = document.getElementById('direct-wa-launch');
+  const calendarConfirmLink = document.getElementById('calendar-confirm-link');
   const resetBookingBtn = document.getElementById('reset-booking-btn');
 
-  // ==================== RENDER DE CUPONERAS MINIMALISTAS ====================
+  function populateBookingSelects() {
+    const selects = [expressServiceSelect, clientServiceSelect].filter(Boolean);
+    if (selects.length === 0) return;
+
+    const options = [
+      { value: 'Evaluación Personalizada', label: 'Evaluación Personalizada' },
+      ...CUPONERAS_DATA.filter((c) => c.active).map((c) => ({
+        value: c.bookingValue,
+        label: c.bookingValue
+      })),
+      ...SERVICES_DATA.filter((s) => s.active).map((s) => ({
+        value: s.title,
+        label: s.category === 'Por agenda' ? `${s.title} (Por agenda)` : s.title
+      }))
+    ];
+
+    selects.forEach((select) => {
+      select.innerHTML = '';
+      options.forEach((opt) => {
+        const optionEl = document.createElement('option');
+        optionEl.value = opt.value;
+        optionEl.textContent = opt.label;
+        select.appendChild(optionEl);
+      });
+    });
+  }
+
   function renderCuponeras() {
     if (!cuponerasGrid) return;
     cuponerasGrid.innerHTML = '';
 
-    CUPONERAS_DATA.forEach((cup) => {
+    CUPONERAS_DATA.filter((cup) => cup.active).forEach((cup) => {
       const card = document.createElement('article');
       const borderClass = cup.featured
         ? 'border-oldrose/55 ring-1 ring-oldrose/15'
@@ -505,21 +528,11 @@
       card.innerHTML = `
         <div>
           <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="inline-block px-3 py-1 rounded-full bg-melon-tint text-oldrose-deep text-[11px] font-semibold tracking-wide">
-              ${cup.tag}
-            </span>
-            <span class="text-xs font-semibold text-cocoa-muted bg-alabaster px-3 py-1 rounded-full border border-melon/45">
-              ${cup.sessions}
-            </span>
+            <span class="inline-block px-3 py-1 rounded-full bg-melon-tint text-oldrose-deep text-[11px] font-semibold tracking-wide">${cup.tag}</span>
+            <span class="text-xs font-semibold text-cocoa-muted bg-alabaster px-3 py-1 rounded-full border border-melon/45">${cup.sessions}</span>
           </div>
-
-          <h3 class="font-serif text-2xl sm:text-[1.7rem] font-semibold text-cocoa leading-snug">
-            ${cup.title}
-          </h3>
-          <p class="text-xs sm:text-sm text-cocoa-muted mt-1.5 leading-relaxed">
-            ${cup.subtitle}
-          </p>
-
+          <h3 class="font-serif text-2xl sm:text-[1.7rem] font-semibold text-cocoa leading-snug">${cup.title}</h3>
+          <p class="text-xs sm:text-sm text-cocoa-muted mt-1.5 leading-relaxed">${cup.subtitle}</p>
           <div class="my-5 py-4 px-4 rounded-2xl bg-alabaster border border-melon/45 flex items-baseline justify-between">
             <div>
               <span class="font-serif text-3xl sm:text-4xl font-bold text-oldrose tracking-tight">${cup.price}</span>
@@ -527,17 +540,11 @@
             </div>
             <span class="text-[11px] font-semibold uppercase tracking-wider text-oldrose-deep">Cuponera</span>
           </div>
-
-          <ul class="space-y-2 mb-6">
-            ${highlightsHtml}
-          </ul>
+          <ul class="space-y-2 mb-6">${highlightsHtml}</ul>
         </div>
-
         <button type="button" data-cuponera-book="${cup.bookingValue}" class="cuponera-book-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-oldrose text-pure text-sm font-semibold hover:bg-oldrose-deep transition-all shadow-xs">
           <span>Reservar cuponera</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       `;
 
@@ -546,81 +553,93 @@
 
     cuponerasGrid.querySelectorAll('.cuponera-book-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const value = btn.getAttribute('data-cuponera-book');
-        prefillAndScrollToBooking(value);
+        prefillAndScrollToBooking(btn.getAttribute('data-cuponera-book'));
       });
     });
   }
 
-  // ==================== RENDER DE CARTA DE SERVICIOS ====================
   function renderServices(filterCategory) {
     if (!servicesGrid) return;
 
-    const filtered = filterCategory === 'todos'
-      ? SERVICES_DATA
-      : SERVICES_DATA.filter((item) => item.category === filterCategory);
+    const activeServices = SERVICES_DATA.filter((item) => item.active);
+    const categoriesToRender = filterCategory === 'todos'
+      ? CATEGORY_ORDER
+      : [filterCategory];
 
     servicesGrid.innerHTML = '';
 
-    filtered.forEach((service) => {
-      const card = document.createElement('article');
-      card.className = 'service-card bg-pure rounded-[1.75rem] border border-melon/50 overflow-hidden shadow-soft flex flex-col justify-between';
+    categoriesToRender.forEach((cat) => {
+      const items = activeServices.filter((item) => item.category === cat);
+      if (items.length === 0) return;
 
-      const isPorAgenda = service.category === 'Por agenda';
-      const badgeClass = isPorAgenda
-        ? 'bg-oldrose text-pure'
-        : 'bg-pure/95 text-oldrose-deep border border-melon/50';
+      const sectionBlock = document.createElement('div');
+      sectionBlock.className = 'bg-pure rounded-[1.75rem] border border-melon/55 p-6 sm:p-8 shadow-soft';
 
-      card.innerHTML = `
-        <div>
-          <div class="relative h-52 overflow-hidden bg-melon-tint">
-            <img
-              src="${service.image}"
-              alt="${service.title}"
-              loading="lazy"
-              class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-              onerror="this.onerror=null;this.src='https://placehold.co/600x400/FDF2EB/B37C7E?text=${encodeURIComponent(service.title)}';"
-            />
-            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full backdrop-blur-sm text-[11px] font-semibold tracking-wide ${badgeClass}">
-              ${service.category}
-            </span>
-            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-cocoa/75 text-pure text-[11px] font-medium">
-              ${service.modality}
-            </span>
-          </div>
-          <div class="p-6 pb-4">
-            <h3 class="font-serif text-2xl font-semibold text-cocoa leading-snug mb-2">${service.title}</h3>
-            <p class="text-sm text-cocoa-muted leading-relaxed">${service.shortDesc}</p>
-          </div>
-        </div>
-        <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
-          <button type="button" data-service-id="${service.id}" class="open-detail-btn inline-flex items-center gap-1.5 text-sm font-semibold text-oldrose hover:text-oldrose-deep transition-colors">
-            <span>Ver detalles</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <button type="button" data-quick-book="${service.title}" class="quick-book-btn px-4 py-2 rounded-full bg-melon-tint text-oldrose-deep hover:bg-oldrose hover:text-pure text-xs font-semibold transition-colors">
-            ${isPorAgenda ? 'Consultar agenda' : 'Consultar'}
-          </button>
+      const headerHtml = `
+        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 mb-5 border-b border-melon/40">
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-cocoa">${cat}</h3>
+          <span class="text-xs font-semibold uppercase tracking-wider text-oldrose">${items.length} ${items.length === 1 ? 'servicio' : 'servicios'}</span>
         </div>
       `;
 
-      servicesGrid.appendChild(card);
+      if (activeViewMode === 'list') {
+        const rowsHtml = items
+          .map((service) => `
+            <div class="py-4 first:pt-0 last:pb-0 border-b last:border-b-0 border-melon/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="font-serif text-xl font-semibold text-cocoa">${service.title}</h4>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-melon-tint text-oldrose-deep">${service.duration}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-cocoa-muted leading-relaxed">${service.shortDesc}</p>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button type="button" data-service-id="${service.id}" class="open-detail-btn px-3.5 py-2 rounded-full border border-oldrose/35 text-xs font-semibold text-oldrose hover:bg-melon-tint transition-colors">
+                  Detalles
+                </button>
+                <button type="button" data-quick-book="${service.title}" class="quick-book-btn px-4 py-2 rounded-full bg-oldrose text-pure text-xs font-semibold hover:bg-oldrose-deep transition-colors">
+                  Consultar
+                </button>
+              </div>
+            </div>
+          `)
+          .join('');
+
+        sectionBlock.innerHTML = `${headerHtml}<div class="divide-y-0">${rowsHtml}</div>`;
+      } else {
+        const cardsHtml = items
+          .map((service) => `
+            <article class="service-card bg-alabaster rounded-2xl border border-melon/45 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-44 overflow-hidden bg-melon-tint">
+                  <img src="${service.image}" alt="${service.title}" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x400/FDF2EB/B37C7E?text=${encodeURIComponent(service.title)}';" />
+                </div>
+                <div class="p-5 pb-3">
+                  <span class="text-[11px] font-semibold text-oldrose-deep">${service.duration}</span>
+                  <h4 class="font-serif text-xl font-semibold text-cocoa mt-0.5 mb-1.5">${service.title}</h4>
+                  <p class="text-xs sm:text-sm text-cocoa-muted leading-relaxed">${service.shortDesc}</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+                <button type="button" data-service-id="${service.id}" class="open-detail-btn text-xs font-semibold text-oldrose hover:text-oldrose-deep">Ver detalles</button>
+                <button type="button" data-quick-book="${service.title}" class="quick-book-btn px-3.5 py-1.5 rounded-full bg-oldrose text-pure text-xs font-semibold hover:bg-oldrose-deep">Consultar</button>
+              </div>
+            </article>
+          `)
+          .join('');
+
+        sectionBlock.innerHTML = `${headerHtml}<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">${cardsHtml}</div>`;
+      }
+
+      servicesGrid.appendChild(sectionBlock);
     });
 
     servicesGrid.querySelectorAll('.open-detail-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-service-id');
-        openServiceModal(id);
-      });
+      btn.addEventListener('click', () => openServiceModal(btn.getAttribute('data-service-id')));
     });
 
     servicesGrid.querySelectorAll('.quick-book-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const title = btn.getAttribute('data-quick-book');
-        prefillAndScrollToBooking(title);
-      });
+      btn.addEventListener('click', () => prefillAndScrollToBooking(btn.getAttribute('data-quick-book')));
     });
   }
 
@@ -644,10 +663,7 @@
     service.benefits.forEach((benefit) => {
       const li = document.createElement('li');
       li.className = 'flex items-start gap-2.5';
-      li.innerHTML = `
-        <span class="w-5 h-5 rounded-full bg-melon-tint text-oldrose flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
-        <span>${benefit}</span>
-      `;
+      li.innerHTML = `<span class="w-5 h-5 rounded-full bg-melon-tint text-oldrose flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span><span>${benefit}</span>`;
       modalBenefits.appendChild(li);
     });
 
@@ -669,16 +685,12 @@
     modalBookBtn.addEventListener('click', () => {
       const titleToBook = selectedModalService ? selectedModalService.title : '';
       closeServiceModal();
-      if (titleToBook) {
-        prefillAndScrollToBooking(titleToBook);
-      }
+      if (titleToBook) prefillAndScrollToBooking(titleToBook);
     });
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !serviceModal.classList.contains('hidden')) {
-      closeServiceModal();
-    }
+    if (e.key === 'Escape' && !serviceModal.classList.contains('hidden')) closeServiceModal();
   });
 
   function prefillAndScrollToBooking(serviceTitle) {
@@ -697,38 +709,46 @@
     const contactSection = document.getElementById('contacto');
     if (contactSection) {
       contactSection.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => {
-        if (clientNameInput) clientNameInput.focus();
-      }, 600);
+      setTimeout(() => { if (clientNameInput) clientNameInput.focus(); }, 600);
     }
   }
 
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const selected = btn.getAttribute('data-filter');
-      activeServiceFilter = selected;
-
+      activeServiceFilter = btn.getAttribute('data-filter');
       filterButtons.forEach((b) => {
         b.classList.remove('active', 'bg-oldrose', 'text-pure', 'shadow-sm');
         b.classList.add('bg-pure', 'text-cocoa', 'border', 'border-melon/60');
       });
-
       btn.classList.add('active', 'bg-oldrose', 'text-pure', 'shadow-sm');
       btn.classList.remove('bg-pure', 'text-cocoa', 'border', 'border-melon/60');
-
       renderServices(activeServiceFilter);
     });
   });
 
+  function setViewMode(mode) {
+    activeViewMode = mode;
+    [
+      [viewListBtn, mode === 'list'],
+      [viewGridBtn, mode === 'grid']
+    ].forEach(([btn, isActive]) => {
+      if (!btn) return;
+      btn.classList.toggle('bg-oldrose', isActive);
+      btn.classList.toggle('text-pure', isActive);
+      btn.classList.toggle('text-cocoa', !isActive);
+    });
+    renderServices(activeServiceFilter);
+  }
+
+  if (viewListBtn) viewListBtn.addEventListener('click', () => setViewMode('list'));
+  if (viewGridBtn) viewGridBtn.addEventListener('click', () => setViewMode('grid'));
+
   function renderReviews() {
     if (!reviewsContainer) return;
-
     const filtered = activeReviewFilter === 'todos'
       ? REVIEWS_DATA
       : REVIEWS_DATA.filter((r) => r.category === activeReviewFilter);
-
     reviewsContainer.innerHTML = '';
-
     const total = filtered.length;
     if (total === 0) return;
 
@@ -737,20 +757,16 @@
       const item = filtered[(reviewStartIndex + i) % total];
       const card = document.createElement('article');
       card.className = 'bg-pure rounded-[1.75rem] p-6 sm:p-7 border border-melon/50 shadow-soft flex flex-col justify-between';
-
-      const stars = '★'.repeat(item.rating);
       card.innerHTML = `
         <div>
           <div class="flex items-center justify-between mb-4">
-            <span class="text-melon-deep text-sm tracking-widest" aria-label="${item.rating} de 5 estrellas">${stars}</span>
+            <span class="text-melon-deep text-sm tracking-widest" aria-label="${item.rating} de 5 estrellas">${'★'.repeat(item.rating)}</span>
             <span class="text-[11px] font-semibold uppercase tracking-wider text-oldrose bg-oldrose-light px-3 py-1 rounded-full">Angel Spa</span>
           </div>
           <p class="text-sm sm:text-base text-cocoa leading-relaxed italic">“${item.quote}”</p>
         </div>
         <div class="pt-5 mt-5 border-t border-melon/35 flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-melon-tint text-oldrose font-serif font-bold text-lg flex items-center justify-center">
-            ${item.name.charAt(0)}
-          </div>
+          <div class="w-10 h-10 rounded-full bg-melon-tint text-oldrose font-serif font-bold text-lg flex items-center justify-center">${item.name.charAt(0)}</div>
           <div>
             <p class="font-semibold text-sm text-cocoa">${item.name}</p>
             <p class="text-xs text-cocoa-muted">${item.treatment}</p>
@@ -765,23 +781,19 @@
     btn.addEventListener('click', () => {
       activeReviewFilter = btn.getAttribute('data-review-filter');
       reviewStartIndex = 0;
-
       reviewFilterButtons.forEach((b) => {
         b.classList.remove('active', 'bg-oldrose', 'text-pure');
         b.classList.add('text-cocoa');
       });
       btn.classList.add('active', 'bg-oldrose', 'text-pure');
       btn.classList.remove('text-cocoa');
-
       renderReviews();
     });
   });
 
   if (prevReviewBtn) {
     prevReviewBtn.addEventListener('click', () => {
-      const filtered = activeReviewFilter === 'todos'
-        ? REVIEWS_DATA
-        : REVIEWS_DATA.filter((r) => r.category === activeReviewFilter);
+      const filtered = activeReviewFilter === 'todos' ? REVIEWS_DATA : REVIEWS_DATA.filter((r) => r.category === activeReviewFilter);
       if (filtered.length > 0) {
         reviewStartIndex = (reviewStartIndex - 1 + filtered.length) % filtered.length;
         renderReviews();
@@ -791,9 +803,7 @@
 
   if (nextReviewBtn) {
     nextReviewBtn.addEventListener('click', () => {
-      const filtered = activeReviewFilter === 'todos'
-        ? REVIEWS_DATA
-        : REVIEWS_DATA.filter((r) => r.category === activeReviewFilter);
+      const filtered = activeReviewFilter === 'todos' ? REVIEWS_DATA : REVIEWS_DATA.filter((r) => r.category === activeReviewFilter);
       if (filtered.length > 0) {
         reviewStartIndex = (reviewStartIndex + 1) % filtered.length;
         renderReviews();
@@ -816,32 +826,20 @@
     }
   }
 
-  if (mobileMenuBtn) {
-    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
-  }
-
-  mobileNavLinks.forEach((link) => {
-    link.addEventListener('click', () => toggleMobileMenu(true));
-  });
-
-  if (scrollTopBtn) {
-    scrollTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
+  if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+  mobileNavLinks.forEach((link) => link.addEventListener('click', () => toggleMobileMenu(true)));
+  if (scrollTopBtn) scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   if (expressBookingForm) {
     expressBookingForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const chosenService = expressServiceSelect.value;
-      prefillAndScrollToBooking(chosenService);
+      prefillAndScrollToBooking(expressServiceSelect.value);
     });
   }
 
   if (bookingForm) {
     bookingForm.addEventListener('submit', (e) => {
       e.preventDefault();
-
       const name = clientNameInput.value.trim();
       const contact = clientContactInput.value.trim();
       const service = clientServiceSelect.value;
@@ -849,43 +847,29 @@
       const message = clientMessageInput.value.trim();
 
       let hasError = false;
+      errorName.classList.toggle('hidden', name.length >= 2);
+      if (name.length < 2) hasError = true;
 
-      if (name.length < 2) {
-        errorName.classList.remove('hidden');
-        hasError = true;
-      } else {
-        errorName.classList.add('hidden');
-      }
-
-      if (contact.length < 5) {
-        errorContact.classList.remove('hidden');
-        hasError = true;
-      } else {
-        errorContact.classList.add('hidden');
-      }
-
+      errorContact.classList.toggle('hidden', contact.length >= 5);
+      if (contact.length < 5) hasError = true;
       if (hasError) return;
 
       const waLines = [
-        `Hola *Angel Spa* 🌸, me gustaría consultar/agendar:`,
+        'Hola *Angel Spa* 🌸, me gustaría consultar/agendar:',
         `• *Nombre:* ${name}`,
         `• *Contacto:* ${contact}`,
         `• *Opción elegida:* ${service}`
       ];
+      if (datetime) waLines.push(`• *Día/Horario preferido:* ${datetime}`);
+      if (message) waLines.push(`• *Mensaje:* ${message}`);
 
-      if (datetime) {
-        waLines.push(`• *Día/Horario preferido:* ${datetime}`);
+      directWaLaunch.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waLines.join('\n'))}`;
+      confirmationSummary.textContent = `Hola ${name}, preparamos tu consulta para "${service}". Enviá el detalle por WhatsApp (094 795 675) para coordinar y confirmar asistencia.`;
+
+      if (calendarConfirmLink && GOOGLE_CALENDAR_URL) {
+        calendarConfirmLink.href = GOOGLE_CALENDAR_URL;
+        calendarConfirmLink.classList.remove('hidden');
       }
-
-      if (message) {
-        waLines.push(`• *Mensaje:* ${message}`);
-      }
-
-      const encodedText = encodeURIComponent(waLines.join('\n'));
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
-
-      confirmationSummary.textContent = `Hola ${name}, preparamos tu consulta para "${service}". Hacé clic en el botón inferior para enviarla al WhatsApp de Angel Spa (094 795 675).`;
-      directWaLaunch.href = waUrl;
 
       bookingForm.classList.add('hidden');
       bookingConfirmation.classList.remove('hidden');
@@ -912,12 +896,12 @@
       },
       { threshold: 0.12 }
     );
-
     revealElements.forEach((el) => observer.observe(el));
   } else {
     revealElements.forEach((el) => el.classList.add('is-visible'));
   }
 
+  populateBookingSelects();
   renderCuponeras();
   renderServices('todos');
   renderReviews();
