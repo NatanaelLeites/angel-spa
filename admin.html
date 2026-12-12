@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración • Angel Spa</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pure: '#FFFFFF',
+            alabaster: '#FBF9F7',
+            oldrose: {
+              DEFAULT: '#B37C7E',
+              deep: '#9A6366',
+              light: '#F6ECEC'
+            },
+            melon: {
+              DEFAULT: '#F2B694',
+              soft: '#F7D1BA',
+              tint: '#FDF2EB',
+              deep: '#E39B74'
+            },
+            cocoa: {
+              DEFAULT: '#3D2E2F',
+              muted: '#6E5A5B'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            brand: ['"Montserrat"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 20px 45px -15px rgba(179, 124, 126, 0.14)',
+            glass: '0 14px 36px -8px rgba(154, 99, 102, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="bg-alabaster text-cocoa antialiased min-h-screen">
+
+  <!-- Toast de confirmación -->
+  <div id="admin-toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 px-5 py-3 rounded-full bg-cocoa text-pure text-xs sm:text-sm font-semibold shadow-xl"></div>
+
+  <!-- ==================== PANTALLA DE LOGIN ==================== -->
+  <section id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md bg-pure rounded-[2rem] border border-melon/65 p-7 sm:p-9 shadow-glass space-y-6">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-melon-tint text-oldrose-deep text-[11px] font-semibold uppercase tracking-wider">
+          Acceso Privado
+        </span>
+        <h1 class="font-brand text-2xl tracking-[0.14em] text-oldrose">ANGEL SPA</h1>
+        <p class="font-serif text-2xl font-semibold text-cocoa">Panel de Administración</p>
+        <p class="text-xs sm:text-sm text-cocoa-muted">
+          Ingresá con tu cuenta para editar precios, cuponeras, agenda y caja.
+        </p>
+      </div>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label for="admin-email" class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1.5">Email</label>
+          <input id="admin-email" type="email" required autocomplete="username" placeholder="angelica@angelspa.uy" class="w-full rounded-xl bg-alabaster border border-melon/60 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-oldrose" />
+        </div>
+
+        <div>
+          <label for="admin-password" class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1.5">Contraseña</label>
+          <input id="admin-password" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl bg-alabaster border border-melon/60 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-oldrose" />
+        </div>
+
+        <p id="admin-login-error" class="hidden text-xs text-red-600 font-medium"></p>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-oldrose text-pure text-sm font-semibold hover:bg-oldrose-deep transition-colors shadow-sm">
+          Entrar al panel
+        </button>
+      </form>
+
+      <div class="text-center pt-2 border-t border-melon/35">
+        <a href="./index.html" class="text-xs font-semibold text-oldrose hover:text-oldrose-deep">← Volver a la web pública</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD PRINCIPAL ==================== -->
+  <div id="dashboard-screen" class="hidden">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-pure/95 backdrop-blur-md border-b border-melon/45">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div>
+            <span class="font-brand text-lg sm:text-xl tracking-[0.14em] text-oldrose block leading-none">ANGEL SPA</span>
+            <span class="text-[11px] text-cocoa-muted">Panel de Angélica Tamaronis</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <a href="./index.html" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-oldrose/35 text-xs font-semibold text-oldrose hover:bg-melon-tint transition-colors">
+            Ver web ↗
+          </a>
+          <button id="admin-logout-btn" type="button" class="px-4 py-2 rounded-full bg-alabaster border border-melon/60 text-xs font-semibold text-cocoa hover:bg-melon-tint transition-colors">
+            Salir
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+      <!-- Banner Modo Demo (visible solo si Firebase aún no tiene keys) -->
+      <div id="demo-mode-banner" class="hidden rounded-2xl bg-melon-tint border border-melon px-5 py-3.5 text-xs sm:text-sm text-cocoa flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <span>
+          <strong>Modo prueba local:</strong> los cambios se guardan en este navegador hasta que pegues las credenciales en <code class="font-mono">js/firebase-config.js</code>.
+        </span>
+      </div>
+
+      <!-- Navegación por pestañas -->
+      <nav aria-label="Secciones del panel" class="flex flex-wrap gap-2 bg-pure p-2 rounded-2xl border border-melon/55 shadow-soft">
+        <button type="button" data-admin-tab="catalogo" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-oldrose text-pure transition-colors">
+          Catálogo y Cuponeras
+        </button>
+        <button type="button" data-admin-tab="caja" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-cocoa hover:bg-melon-tint transition-colors">
+          Caja (Ingresos y Gastos)
+        </button>
+        <button type="button" data-admin-tab="agenda" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-cocoa hover:bg-melon-tint transition-colors">
+          Agenda y Contacto
+        </button>
+      </nav>
+
+      <!-- ==================== TAB 1: CATÁLOGO ==================== -->
+      <section data-tab-panel="catalogo" class="space-y-8">
+
+        <!-- Cuponeras -->
+        <div class="bg-pure rounded-[1.75rem] border border-melon/55 p-6 sm:p-8 shadow-soft space-y-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-oldrose">Planes Corporales</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-cocoa mt-1">Cuponeras</h2>
+            <p class="text-xs sm:text-sm text-cocoa-muted">Actualizá precios en $U o pausá/activá cuponeras sin borrar código.</p>
+          </div>
+          <div id="admin-cuponeras-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Servicios -->
+        <div class="bg-pure rounded-[1.75rem] border border-melon/55 p-6 sm:p-8 shadow-soft space-y-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-oldrose">Menú en Lista</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-cocoa mt-1">Servicios</h2>
+            <p class="text-xs sm:text-sm text-cocoa-muted">Editá duración/tarifa, activá o pausá servicios (como HIFU o Ice Titanium) o agregá uno nuevo.</p>
+          </div>
+
+          <div id="admin-services-list" class="space-y-3"></div>
+
+          <!-- Agregar servicio -->
+          <form id="new-service-form" class="pt-6 border-t border-melon/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+            <div class="lg:col-span-2">
+              <label for="new-srv-title" class="block text-xs font-semibold text-cocoa mb-1">Nombre del servicio</label>
+              <input id="new-srv-title" name="title" type="text" required placeholder="Ej. Radiofrecuencia Corporal" class="w-full rounded-xl bg-alabaster border border-melon/60 px-3.5 py-2.5 text-sm" />
+            </div>
+
+            <div>
+              <label for="new-srv-cat" class="block text-xs font-semibold text-cocoa mb-1">Categoría</label>
+              <select id="new-srv-cat" name="category" class="w-full rounded-xl bg-alabaster border border-melon/60 px-3.5 py-2.5 text-sm">
+                <option value="Faciales">Faciales</option>
+                <option value="Corporales">Corporales</option>
+                <option value="Masajes">Masajes</option>
+                <option value="Aparatología">Aparatología</option>
+                <option value="Por agenda">Por agenda</option>
+                <option value="Experiencias">Experiencias</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="new-srv-duration" class="block text-xs font-semibold text-cocoa mb-1">Duración / Tarifa</label>
+              <input id="new-srv-duration" name="duration" type="text" placeholder="Ej. 45 min • $1.800" class="w-full rounded-xl bg-alabaster border border-melon/60 px-3.5 py-2.5 text-sm" />
+            </div>
+
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-oldrose text-pure text-sm font-semibold hover:bg-oldrose-deep transition-colors">
+              + Agregar
+            </button>
+
+            <div class="sm:col-span-2 lg:col-span-5">
+              <label for="new-srv-desc" class="block text-xs font-semibold text-cocoa mb-1">Descripción corta</label>
+              <input id="new-srv-desc" name="shortDesc" type="text" placeholder="Resumen breve para el menú en lista..." class="w-full rounded-xl bg-alabaster border border-melon/60 px-3.5 py-2.5 text-sm" />
+            </div>
+          </form>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 2: CAJA ==================== -->
+      <section data-tab-panel="caja" class="hidden space-y-6">
+
+        <!-- KPIs -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-pure rounded-2xl border border-melon/55 p-5 shadow-soft">
+            <p class="text-xs font-semibold uppercase tracking-wider text-cocoa-muted">Ingresos del mes</p>
+            <p id="kpi-ingresos" class="font-serif text-3xl font-bold text-emerald-700 mt-1">$0</p>
+          </div>
+          <div class="bg-pure rounded-2xl border border-melon/55 p-5 shadow-soft">
+            <p class="text-xs font-semibold uppercase tracking-wider text-cocoa-muted">Gastos del mes</p>
+            <p id="kpi-gastos" class="font-serif text-3xl font-bold text-rose-700 mt-1">$0</p>
+          </div>
+          <div class="bg-pure rounded-2xl border border-melon/55 p-5 shadow-soft">
+            <p class="text-xs font-semibold uppercase tracking-wider text-cocoa-muted">Balance neto</p>
+            <p id="kpi-balance" class="font-serif text-3xl font-bold text-oldrose mt-1">$0</p>
+          </div>
+        </div>
+
+        <!-- Formulario rápido -->
+        <form id="ledger-form" class="bg-pure rounded-[1.75rem] border border-melon/55 p-6 sm:p-8 shadow-soft space-y-4">
+          <h2 class="font-serif text-2xl font-semibold text-cocoa">Registrar movimiento</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
+            <div>
+              <label for="ledger-date" class="block text-xs font-semibold text-cocoa mb-1">Fecha</label>
+              <input id="ledger-date" name="date" type="date" required class="w-full rounded-xl bg-alabaster border border-melon/60 px-3.5 py-2.5 text-sm" />
+            </div>
+
+            <div>
+              <label for="ledger-type" class="block text-xs font-semibold text-cocoa mb-1">Tipo</label>
+              <select id="ledger-type" name="type" class="w-full rounded-xl bg-alabaster border border-melon/60 px-3.5 py-2.5 text-sm">
+                <option value="ingreso">Ingreso</option>
+                <option value="gasto">Gasto</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ledger-category" class="block text-xs font-semibold text-cocoa mb-1">Categoría</label>
+              <select id="ledger-category" name="category" class="w-full rounded-xl bg-alabaster border border-melon/60 px-3.5 py-2.5 text-sm">
+                <option value="Cuponera Corporal">Cuponera Corporal</option>
+                <option value="Facial / Kao Lift">Facial / Kao Lift</option>
+                <option value="Masajes / Sesión">Masajes / Sesión</option>
+                <option value="Por agenda">Por agenda</option>
+                <option value="Insumos / Descartables">Insumos / Descartables</option>
+                <option value="Alquiler / Consultorio">Alquiler / Consultorio</option>
+                <option value="Comisión especialista">Comisión especialista</option>
+                <option value="Otros">Otros</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-2">
+              <label for="ledger-concept" class="block text-xs font-semibold text-cocoa mb-1">Concepto / Clienta</label>
+              <input id="ledger-concept" name="concept" type="text" required placeholder="Ej. Joana — Drenaje linfático" class="w-full rounded-xl bg-alabaster border border-melon/60 px-3.5 py-2.5 text-sm" />
+            </div>
+
+            <div>
+              <label for="ledger-amount" class="block text-xs font-semibold text-cocoa mb-1">Monto ($U)</label>
+              <input id="ledger-amount" name="amount" type="number" min="1" step="1" required placeholder="6000" class="w-full rounded-xl bg-alabaster border border-melon/60 px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-3">
+              <select name="paymentMethod" aria-label="Medio de pago" class="rounded-xl bg-alabaster border border-melon/60 px-3.5 py-2 text-sm">
+                <option value="Efectivo">Efectivo</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="Mercado Pago">Mercado Pago</option>
+                <option value="Tarjeta">Tarjeta</option>
+              </select>
+              <input name="notes" type="text" placeholder="Nota opcional..." class="rounded-xl bg-alabaster border border-melon/60 px-3.5 py-2 text-sm" />
+            </div>
+
+            <button type="submit" class="px-6 py-2.5 rounded-full bg-oldrose text-pure text-sm font-semibold hover:bg-oldrose-deep transition-colors">
+              Guardar movimiento
+            </button>
+          </div>
+        </form>
+
+        <!-- Tabla + Exportar Excel/CSV -->
+        <div class="bg-pure rounded-[1.75rem] border border-melon/55 p-6 sm:p-8 shadow-soft space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <label for="ledger-month-filter" class="text-xs font-semibold uppercase tracking-wider text-cocoa-muted">Mes:</label>
+              <input id="ledger-month-filter" type="month" class="rounded-xl bg-alabaster border border-melon/60 px-3.5 py-2 text-sm" />
+            </div>
+
+            <button id="export-csv-btn" type="button" class="px-5 py-2.5 rounded-full bg-melon text-cocoa text-xs sm:text-sm font-semibold hover:bg-melon-deep hover:text-pure transition-colors">
+              Exportar Excel (.CSV)
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-melon/50 text-xs uppercase tracking-wider text-cocoa-muted">
+                  <th class="py-2.5 pr-3">Fecha</th>
+                  <th class="py-2.5 pr-3">Tipo</th>
+                  <th class="py-2.5 pr-3">Categoría</th>
+                  <th class="py-2.5 pr-3">Concepto</th>
+                  <th class="py-2.5 pr-3">Pago</th>
+                  <th class="py-2.5 text-right">Monto</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 3: AGENDA Y CONTACTO ==================== -->
+      <section data-tab-panel="agenda" class="hidden">
+        <form id="admin-settings-form" class="bg-pure rounded-[1.75rem] border border-melon/55 p-6 sm:p-8 shadow-soft space-y-5 max-w-2xl">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-oldrose">Configuración Pública</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-cocoa mt-1">Agenda y Contacto</h2>
+            <p class="text-xs sm:text-sm text-cocoa-muted">Estos datos alimentan los botones de confirmación y WhatsApp en la web.</p>
+          </div>
+
+          <div>
+            <label for="setting-calendar-url" class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1.5">Enlace de Google Calendar</label>
+            <input id="setting-calendar-url" type="url" placeholder="https://calendar.app.google/..." class="w-full rounded-xl bg-alabaster border border-melon/60 px-4 py-3 text-sm" />
+          </div>
+
+          <div>
+            <label for="setting-whatsapp" class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1.5">WhatsApp visible</label>
+            <input id="setting-whatsapp" type="text" placeholder="094 795 675" class="w-full rounded-xl bg-alabaster border border-melon/60 px-4 py-3 text-sm" />
+          </div>
+
+          <div>
+            <label for="setting-hours" class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1.5">Horarios de atención</label>
+            <input id="setting-hours" type="text" class="w-full rounded-xl bg-alabaster border border-melon/60 px-4 py-3 text-sm" />
+          </div>
+
+          <div>
+            <label for="setting-address" class="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1.5">Dirección</label>
+            <input id="setting-address" type="text" class="w-full rounded-xl bg-alabaster border border-melon/60 px-4 py-3 text-sm" />
+          </div>
+
+          <button type="submit" class="px-7 py-3 rounded-full bg-oldrose text-pure text-sm font-semibold hover:bg-oldrose-deep transition-colors">
+            Guardar cambios
+          </button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
